@@ -1,8 +1,69 @@
+import { useEffect, useState, useSyncExternalStore } from "react";
+import Controls from "./components/Controls.jsx";
+import DramaCurve from "./components/DramaCurve.jsx";
+import MatchPicker from "./components/MatchPicker.jsx";
+import Scoreboard from "./components/Scoreboard.jsx";
+import WinBar from "./components/WinBar.jsx";
+import { createReplay } from "./engine/replay.js";
+
+const fetchJson = async (path) => {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response.json();
+};
+
+const noSubscribe = () => () => {};
+const noState = () => null;
+
 export default function App() {
+  const [entries, setEntries] = useState([]);
+  const [selectedId, setSelectedId] = useState(null);
+  const [replay, setReplay] = useState(null);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    fetchJson("/data/matches/index.json")
+      .then((list) => {
+        setEntries(list);
+        setSelectedId(list[0]?.id ?? null);
+      })
+      .catch((err) => setError(err.message));
+  }, []);
+
+  // One replay controller per chosen match; the old one's timer is stopped when it changes.
+  useEffect(() => {
+    if (!selectedId) return undefined;
+    let controller = null;
+    let cancelled = false;
+    fetchJson(`/data/matches/${selectedId}.json`)
+      .then((match) => {
+        if (cancelled) return;
+        controller = createReplay(match);
+        setReplay(controller);
+      })
+      .catch((err) => setError(err.message));
+    return () => {
+      cancelled = true;
+      controller?.destroy();
+    };
+  }, [selectedId]);
+
+  // The controller is plain JS; this is how React re-renders whenever it moves to another ball.
+  const state = useSyncExternalStore(replay?.subscribe ?? noSubscribe, replay?.getState ?? noState);
+
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center bg-slate-950 text-slate-100">
-      <h1 className="text-5xl font-bold tracking-tight">Bata Dena</h1>
-      <p className="mt-3 text-slate-400">Tell us what you care about. We'll ping you before it happens.</p>
+    <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-4 bg-slate-950 p-4 text-slate-100">
+      <h1 className="text-3xl font-bold tracking-tight">Bata Dena</h1>
+      {error && <div className="rounded-md bg-red-900/50 p-3 text-red-200">Couldn't load data: {error}</div>}
+      <MatchPicker entries={entries} selectedId={selectedId} onSelect={setSelectedId} />
+      {replay && state && replay.match.id === selectedId && (
+        <>
+          <Scoreboard match={replay.match} ball={state.ball} />
+          <WinBar match={replay.match} ball={state.ball} />
+          <Controls replay={replay} state={state} />
+          <DramaCurve match={replay.match} index={state.index} />
+        </>
+      )}
     </main>
   );
 }

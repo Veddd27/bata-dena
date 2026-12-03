@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* Dark page behind the centred column (Tailwind's slate-950). */
+body {
+  background: #020617;
+}
