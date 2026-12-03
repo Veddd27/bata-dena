@@ -1,0 +1,24 @@
+{
+  "chase": {
+    "kept": "boosted",
+    "logistic": {
+      "log_loss": 0.3757,
+      "brier": 0.122
+    },
+    "boosted": {
+      "log_loss": 0.3729,
+      "brier": 0.1216
+    }
+  },
+  "first_innings": {
+    "kept": "boosted",
+    "logistic": {
+      "log_loss": 0.6167,
+      "brier": 0.2142
+    },
+    "boosted": {
+      "log_loss": 0.6191,
+      "brier": 0.2138
+    }
+  }
+}
