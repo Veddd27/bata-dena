@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vercel/
+
+# secrets: ignore every .env file except the example
+.env*
+!.env.example
+
+# python
+ml/.venv/
+ml/data/raw/
+__pycache__/
+*.pyc
