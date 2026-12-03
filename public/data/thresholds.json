@@ -1,0 +1,15 @@
+{
+  "swing": {
+    "p50": 0.0416,
+    "p70": 0.0543,
+    "p85": 0.0724,
+    "p95": 0.0988
+  },
+  "chaiRisk": {
+    "p50": 0.566,
+    "p70": 0.677,
+    "p85": 0.769,
+    "p95": 0.9005
+  },
+  "source": "23628 balls from 100 random held-out matches, 2000 simulations each"
+}

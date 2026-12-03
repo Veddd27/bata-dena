@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ind-pak-2022",
+    "title": "India v Pakistan, T20 World Cup 2022",
+    "date": "2022-10-23",
+    "teams": [
+      "Pakistan",
+      "India"
+    ],
+    "teaser": "Arch-rivals open their World Cup in front of a packed MCG."
+  },
+  {
+    "id": "mi-csk-2019-final",
+    "title": "Mumbai Indians v Chennai Super Kings, IPL 2019 final",
+    "date": "2019-05-12",
+    "teams": [
+      "Mumbai Indians",
+      "Chennai Super Kings"
+    ],
+    "teaser": "The IPL's two most successful sides meet in the final in Hyderabad."
+  },
+  {
+    "id": "ind-sa-2024-final",
+    "title": "India v South Africa, T20 World Cup 2024 final",
+    "date": "2024-06-29",
+    "teams": [
+      "India",
+      "South Africa"
+    ],
+    "teaser": "Two unbeaten teams, one trophy: the World Cup final in Barbados."
+  }
+]
