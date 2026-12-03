@@ -1,0 +1,100 @@
+{
+  "ind-pak-2022": [
+    {
+      "text": "Kohli aaye toh bata dena",
+      "rules": [{ "kind": "player", "player": "V Kohli", "event": "walks_in", "runs": null, "urgency": "come_now" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: Kohli batting karne aaye toh bata dunga."
+    },
+    {
+      "text": "Wake me only if it gets close",
+      "rules": [{ "kind": "drama", "level": "high", "side": null, "direction": "any", "urgency": "wake_up" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: I'll wake you only if it gets close."
+    },
+    {
+      "text": "Har wicket pe bata dena",
+      "rules": [{ "kind": "every", "event": "wicket", "urgency": "glance" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: har wicket pe ek chhota sa update."
+    },
+    {
+      "text": "Last over mein bula lena",
+      "rules": [{ "kind": "phase", "phase": "last_over", "urgency": "come_now" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: last over shuru hote hi bula lunga."
+    }
+  ],
+  "mi-csk-2019-final": [
+    {
+      "text": "Thala aaye toh bata dena",
+      "rules": [{ "kind": "player", "player": "MS Dhoni", "event": "walks_in", "runs": null, "urgency": "come_now" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: Thala batting karne aaye toh bata dunga."
+    },
+    {
+      "text": "Bumrah bowling pe aaye toh bulana",
+      "rules": [{ "kind": "player", "player": "JJ Bumrah", "event": "starts_bowling", "runs": null, "urgency": "come_now" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: Bumrah ka spell shuru hote hi bula lunga."
+    },
+    {
+      "text": "CSK ko 20 off 12 chahiye toh bata dena",
+      "rules": [
+        {
+          "kind": "match_state",
+          "team": "Chennai Super Kings",
+          "conditions": [
+            { "metric": "runs_needed", "op": "lte", "value": 20 },
+            { "metric": "balls_left", "op": "lte", "value": 12 }
+          ],
+          "urgency": "come_now"
+        }
+      ],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: CSK ko 12 balls mein 20 ya kam chahiye honge toh bata dunga."
+    },
+    {
+      "text": "Wake me only if it gets close",
+      "rules": [{ "kind": "drama", "level": "high", "side": null, "direction": "any", "urgency": "wake_up" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: I'll wake you only if it gets close."
+    }
+  ],
+  "ind-sa-2024-final": [
+    {
+      "text": "Kohli ka fifty ho toh bata dena",
+      "rules": [{ "kind": "player", "player": "V Kohli", "event": "reaches", "runs": 50, "urgency": "come_now" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: Kohli ka fifty hote hi bata dunga."
+    },
+    {
+      "text": "SA ko 30 off 24 chahiye ho toh utha dena",
+      "rules": [
+        {
+          "kind": "match_state",
+          "team": "South Africa",
+          "conditions": [
+            { "metric": "runs_needed", "op": "lte", "value": 30 },
+            { "metric": "balls_left", "op": "lte", "value": 24 }
+          ],
+          "urgency": "wake_up"
+        }
+      ],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: SA ko 24 balls mein 30 ya kam chahiye honge toh utha dunga."
+    },
+    {
+      "text": "Wake me only if it gets close",
+      "rules": [{ "kind": "drama", "level": "high", "side": null, "direction": "any", "urgency": "wake_up" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: I'll wake you only if it gets close."
+    },
+    {
+      "text": "Result aaye toh bata dena",
+      "rules": [{ "kind": "phase", "phase": "result", "urgency": "glance" }],
+      "quiet": { "until": null, "allowWakeUp": true },
+      "echo": "Got it: result aate hi chhota sa update."
+    }
+  ]
+}

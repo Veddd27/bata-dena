@@ -1,0 +1,75 @@
+[
+  {
+    "match": "ind-pak-2022",
+    "text": "Kohli aaye toh bata dena",
+    "expect": { "rules": [{ "kind": "player", "player": "V Kohli", "event": "walks_in" }] }
+  },
+  {
+    "match": "ind-pak-2022",
+    "text": "ping me if Kohli crosses 80",
+    "expect": { "rules": [{ "kind": "player", "player": "V Kohli", "event": "reaches", "runs": 80 }] }
+  },
+  {
+    "match": "ind-pak-2022",
+    "text": "tell me when Bumrah bowls",
+    "expect": "clarification",
+    "why": "Bumrah is not in this match's squads"
+  },
+  {
+    "match": "ind-sa-2024-final",
+    "text": "wake me only if there's a super over",
+    "expect": { "rules": [{ "kind": "phase", "phase": "super_over", "urgency": "wake_up" }] }
+  },
+  {
+    "match": "ind-sa-2024-final",
+    "text": "only tell me if India are in trouble",
+    "expect": { "rules": [{ "kind": "drama", "side": "India", "direction": "trouble" }] }
+  },
+  {
+    "match": "ind-sa-2024-final",
+    "text": "in a meeting till 10:30 pm, only interrupt if it gets really close",
+    "expect": { "rules": [{ "kind": "drama", "level": "extreme" }], "quiet": { "until": "22:30" } }
+  },
+  {
+    "match": "ind-sa-2024-final",
+    "text": "let me know if SA need less than 20 off 12",
+    "expect": {
+      "rules": [
+        {
+          "kind": "match_state",
+          "team": "South Africa",
+          "conditions": [
+            { "metric": "runs_needed", "op": "lte", "value": 19 },
+            { "metric": "balls_left", "op": "lte", "value": 12 }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "match": "mi-csk-2019-final",
+    "text": "jab match tight ho jaye tab bulana",
+    "expect": { "rules": [{ "kind": "drama", "level": "high" }] }
+  },
+  {
+    "match": "mi-csk-2019-final",
+    "text": "just tell me the result",
+    "expect": { "rules": [{ "kind": "phase", "phase": "result", "urgency": "glance" }] }
+  },
+  {
+    "match": "mi-csk-2019-final",
+    "text": "every wicket please",
+    "expect": { "rules": [{ "kind": "every", "event": "wicket" }] }
+  },
+  {
+    "match": "mi-csk-2019-final",
+    "text": "tell me when Thala comes in",
+    "expect": { "rules": [{ "kind": "player", "player": "MS Dhoni", "event": "walks_in" }] }
+  },
+  {
+    "match": "any",
+    "text": "ping me when the big hitter comes in",
+    "expect": "clarification",
+    "why": "vague in every match: which player?"
+  }
+]

@@ -89,4 +89,67 @@
  * @property {string} source
  */
 
+// ---- Rules: what a fan's request turns into (schema.js enforces, validate.js double-checks) ----
+
+/** @typedef {"glance"|"come_now"|"wake_up"} Urgency */
+
+/**
+ * @typedef {object} PlayerRule
+ * @property {"player"} kind
+ * @property {string} player  exact squad name, e.g. "V Kohli"
+ * @property {"walks_in"|"reaches"|"dismissed"|"starts_bowling"|"takes_wicket"} event
+ * @property {number|null} runs  set only for "reaches"
+ * @property {Urgency} urgency
+ */
+
+/**
+ * @typedef {object} Condition
+ * @property {"runs_needed"|"balls_left"|"required_rate"|"wickets_lost"|"score"|"win_chance"} metric
+ * @property {"lt"|"lte"|"eq"|"gte"|"gt"} op
+ * @property {number} value  win_chance is a percentage, 0-100
+ */
+
+/**
+ * All conditions must hold at once, from `team`'s point of view.
+ * @typedef {object} MatchStateRule
+ * @property {"match_state"} kind
+ * @property {string} team
+ * @property {Condition[]} conditions
+ * @property {Urgency} urgency
+ */
+
+/**
+ * @typedef {object} DramaRule
+ * @property {"drama"} kind
+ * @property {"medium"|"high"|"extreme"} level  p70 / p85 / p95 of thresholds.json
+ * @property {string|null} side                  needed when direction isn't "any"
+ * @property {"any"|"trouble"|"comeback"} direction
+ * @property {Urgency} urgency
+ */
+
+/**
+ * @typedef {object} PhaseRule
+ * @property {"phase"} kind
+ * @property {"innings_break"|"last_over"|"super_over"|"result"} phase
+ * @property {Urgency} urgency
+ */
+
+/**
+ * @typedef {object} EveryRule
+ * @property {"every"} kind
+ * @property {"wicket"|"boundary"|"milestone"} event
+ * @property {Urgency} urgency
+ */
+
+/** @typedef {PlayerRule|MatchStateRule|DramaRule|PhaseRule|EveryRule} Rule */
+
+/**
+ * What /api/parse returns. Exactly one of rules / clarification is meaningful.
+ * @typedef {object} ParseResult
+ * @property {Rule[]} rules
+ * @property {{ until: string|null, allowWakeUp: boolean }} quiet  until is "HH:MM" IST
+ * @property {string} echo           "Got it: ..." in the fan's own style
+ * @property {string|null} clarification
+ */
+
 export {};

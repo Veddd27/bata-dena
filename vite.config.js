@@ -7,6 +7,7 @@ export default defineConfig({
   test: {
     // Engine code is plain JS with no DOM, so the default Node environment is enough.
     environment: "node",
-    include: ["src/**/*.test.js", "scripts/**/*.test.js"],
+    // API tests live in tests/, not api/: Vercel turns every file in api/ into an endpoint.
+    include: ["src/**/*.test.js", "scripts/**/*.test.js", "tests/**/*.test.js"],
   },
 });

@@ -2,6 +2,7 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Controls from "./components/Controls.jsx";
 import DramaCurve from "./components/DramaCurve.jsx";
 import MatchPicker from "./components/MatchPicker.jsx";
+import RequestPanel from "./components/RequestPanel.jsx";
 import Scoreboard from "./components/Scoreboard.jsx";
 import WinBar from "./components/WinBar.jsx";
 import { createReplay } from "./engine/replay.js";
@@ -19,6 +20,7 @@ export default function App() {
   const [entries, setEntries] = useState([]);
   const [selectedId, setSelectedId] = useState(null);
   const [replay, setReplay] = useState(null);
+  const [presets, setPresets] = useState({});
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -27,6 +29,9 @@ export default function App() {
         setEntries(list);
         setSelectedId(list[0]?.id ?? null);
       })
+      .catch((err) => setError(err.message));
+    fetchJson("/data/presets.json")
+      .then(setPresets)
       .catch((err) => setError(err.message));
   }, []);
 
@@ -58,6 +63,7 @@ export default function App() {
       <MatchPicker entries={entries} selectedId={selectedId} onSelect={setSelectedId} />
       {replay && state && replay.match.id === selectedId && (
         <>
+          <RequestPanel match={replay.match} presets={presets[replay.match.id] ?? []} />
           <Scoreboard match={replay.match} ball={state.ball} />
           <WinBar match={replay.match} ball={state.ball} />
           <Controls replay={replay} state={state} />
