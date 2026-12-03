@@ -1,0 +1,35 @@
+{
+  "ind-pak-2022": {
+    "cricsheet_id": "1298150",
+    "competition": "t20i",
+    "date": "2022-10-23",
+    "teams": [
+      "Pakistan",
+      "India"
+    ],
+    "venue": "Melbourne Cricket Ground",
+    "event": "ICC Men's T20 World Cup"
+  },
+  "mi-csk-2019-final": {
+    "cricsheet_id": "1181768",
+    "competition": "ipl",
+    "date": "2019-05-12",
+    "teams": [
+      "Mumbai Indians",
+      "Chennai Super Kings"
+    ],
+    "venue": "Rajiv Gandhi International Stadium, Uppal",
+    "event": "Indian Premier League"
+  },
+  "ind-sa-2024-final": {
+    "cricsheet_id": "1415755",
+    "competition": "t20i",
+    "date": "2024-06-29",
+    "teams": [
+      "India",
+      "South Africa"
+    ],
+    "venue": "Kensington Oval",
+    "event": "ICC Men's T20 World Cup"
+  }
+}
