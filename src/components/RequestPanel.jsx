@@ -8,9 +8,9 @@ import RuleChips from "./RuleChips.jsx";
 
 /**
  * The fan's request box plus their active rules for one match.
- * @param {{ match: Match, presets: object[] }} props
+ * @param {{ match: Match, presets: object[], onChange?: (saved: { rules: object[], quiet: object }) => void }} props
  */
-export default function RequestPanel({ match, presets }) {
+export default function RequestPanel({ match, presets, onChange }) {
   const context = useMemo(() => matchContext(match), [match]);
   const [saved, setSaved] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
@@ -20,6 +20,11 @@ export default function RequestPanel({ match, presets }) {
     setSaved(loadSaved(match.id, context));
     setMessage(null);
   }, [match.id, context]);
+
+  // The trigger engine lives above this panel (in App), so tell it whenever the rules change.
+  useEffect(() => {
+    onChange?.(saved);
+  }, [saved, onChange]);
 
   const apply = (result) => {
     setSaved((current) => save(match.id, mergeResult(current, result)));
