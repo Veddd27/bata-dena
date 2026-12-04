@@ -27,6 +27,12 @@ const minutes = (clock) => {
   return h * 60 + m;
 };
 
+/** "HH:MM" plus some minutes, wrapping past midnight. Used for "Snooze 30 min". */
+const addMinutes = (clock, extra) => {
+  const total = (minutes(clock) + extra) % 1440;
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+};
+
 /**
  * Is `clock` before `until`, counting from the match start? Counting from the start handles a
  * match that runs past midnight: "quiet until 00:30" from a 20:00 start covers 23:50 too.
@@ -60,10 +66,17 @@ const onceKey = (ping, rule) => {
  *
  * @param {Match} match
  * @param {Rule[]} rules
- * @param {{ quiet?: { until: string | null, allowWakeUp: boolean }, thresholds: object, budget?: number, cooldown?: number }} options
+ * Snoozes ("Snooze 30 min" on a ping) work like quiet hours that start at a ball: from the ball
+ * after `fromBall` until the clock reaches `until`, only wake_up gets through.
+ *
+ * @param {{ quiet?: { until: string | null, allowWakeUp: boolean }, snoozes?: { fromBall: number, until: string }[], thresholds: object, budget?: number, cooldown?: number }} options
  * @returns {{ delivered: Ping[], held: (Ping & { why: string })[] }}
  */
-const replayPings = (match, rules, { quiet = { until: null, allowWakeUp: true }, thresholds, budget = BUDGET, cooldown = COOLDOWN_LEGAL_BALLS } = {}) => {
+const replayPings = (
+  match,
+  rules,
+  { quiet = { until: null, allowWakeUp: true }, snoozes = [], thresholds, budget = BUDGET, cooldown = COOLDOWN_LEGAL_BALLS } = {},
+) => {
   if (!match?.balls?.length) throw new Error("replayPings: match has no balls");
   const ctx = { match, thresholds };
   const delivered = [];
@@ -92,6 +105,7 @@ const replayPings = (match, rules, { quiet = { until: null, allowWakeUp: true },
 
       if (key ? fired.has(key) : !dramaArmed[ping.ruleIndex]) why = "already_told";
       else if (inQuietHours(ball.clock, quiet.until, match.startIST) && !(wake && quiet.allowWakeUp)) why = "quiet_hours";
+      else if (!wake && snoozes.some((s) => i > s.fromBall && inQuietHours(ball.clock, s.until, match.balls[s.fromBall].clock))) why = "snoozed";
       else if (delivered.length >= budget) why = "budget";
       else if (!wake && lastLegal !== null && legalSoFar - lastLegal < cooldown) why = "cooldown";
 
@@ -109,4 +123,4 @@ const replayPings = (match, rules, { quiet = { until: null, allowWakeUp: true },
   return { delivered, held };
 };
 
-export { BUDGET, COOLDOWN_LEGAL_BALLS, DEFAULT_RULES, inQuietHours, replayPings };
+export { BUDGET, COOLDOWN_LEGAL_BALLS, DEFAULT_RULES, addMinutes, inQuietHours, replayPings };

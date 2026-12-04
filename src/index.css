@@ -1,6 +1,63 @@
 @import "tailwindcss";
 
-/* Dark page behind the centred column (Tailwind's slate-950). */
+/* A floodlit night match: deep navy, one warm stadium-light accent, an alarm red used only for
+   wake-up pings. Every text colour here is AA (4.5:1+) on the backgrounds it sits on. */
+@theme {
+  --color-night: #060b1a; /* page */
+  --color-pitch: #0c1530; /* panels */
+  --color-stand: #15204a; /* raised: cards, inputs */
+  --color-line: #263667; /* borders */
+  --color-chalk: #eef2fb; /* main text, 17:1 on night */
+  --color-mist: #a7b3cf; /* secondary text, 8.9:1 on night, 6.6:1 on stand */
+  --color-flood: #ffcf5c; /* the stadium light: one accent, used sparingly */
+  --color-siren: #ff6b5e; /* wake_up only */
+  --color-home: #7aa2ff; /* team batting first, on the win bar */
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
 body {
-  background: #020617;
+  background-color: var(--color-night);
+  /* Floodlight glow over the top of the page. */
+  background-image: radial-gradient(ellipse 70% 40% at 50% -5%, rgb(255 207 92 / 0.14), transparent 70%);
+  background-repeat: no-repeat;
+  color: var(--color-chalk);
+  font-family: var(--font-sans);
+}
+
+/* One visible focus style everywhere, for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--color-flood);
+  outline-offset: 2px;
+}
+
+/* The phone gets a short buzz when a come_now or wake_up ping lands. */
+@keyframes buzz {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  15% { transform: translateX(-5px) rotate(-1.2deg); }
+  30% { transform: translateX(5px) rotate(1.2deg); }
+  45% { transform: translateX(-4px) rotate(-0.8deg); }
+  60% { transform: translateX(4px) rotate(0.8deg); }
+  75% { transform: translateX(-2px) rotate(0); }
+}
+.buzz {
+  animation: buzz 0.5s ease-in-out;
+}
+@keyframes land {
+  from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.land {
+  animation: land 0.25s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .buzz,
+  .land {
+    animation: none;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(3 6 15 / 0.7);
 }

@@ -12,9 +12,9 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { runNarrate } from "../api/narrate.js";
 import { factCheck } from "../src/engine/factcheck.js";
-import { buildFacts, cacheKey, toneFor, withContext } from "../src/engine/facts.js";
+import { buildFacts, cacheKey, withContext } from "../src/engine/facts.js";
 import { DEFAULT_RULES, replayPings } from "../src/engine/policy.js";
-import { validateNarration } from "../src/engine/validate.js";
+import { TONES, validateNarration } from "../src/engine/validate.js";
 
 const ROOT = new URL("../", import.meta.url);
 const CACHE_DIR = new URL("public/data/cache/", ROOT);
@@ -43,8 +43,9 @@ const main = async () => {
     const old = !fresh && existsSync(file) ? await readJson(file) : {};
     const cache = {};
 
-    for (const request of [...(presets[id] ?? []), DEFAULT_REQUEST]) {
-      const tone = toneFor(request.echo);
+    // Both tones for every request: the UI has an English/Hinglish toggle, and a preset should
+    // never fall back to the template just because the fan flipped it.
+    for (const [request, tone] of [...(presets[id] ?? []), DEFAULT_REQUEST].flatMap((r) => TONES.map((t) => [r, t]))) {
       const { delivered } = replayPings(match, request.rules, { quiet: request.quiet, thresholds });
       console.log(`\n${id} · "${request.text}" (${tone}): ${delivered.length} ping(s)`);
 

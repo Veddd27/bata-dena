@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { beforeAll, describe, expect, it } from "vitest";
 import { BASELINE_RULES, baselinePings } from "./baseline.js";
-import { BUDGET, COOLDOWN_LEGAL_BALLS, inQuietHours, replayPings } from "./policy.js";
+import { BUDGET, COOLDOWN_LEGAL_BALLS, addMinutes, inQuietHours, replayPings } from "./policy.js";
 import { evaluate, legalBallsAgo } from "./triggers.js";
 
 const DATA = new URL("../../public/data/", import.meta.url);
@@ -186,6 +186,23 @@ describe("policy", () => {
 
     const wake = replayPings(match, [{ kind: "every", event: "boundary", urgency: "wake_up" }], { thresholds, budget: 99 });
     expect(wake.held.some((ping) => ping.why === "cooldown")).toBe(false);
+  });
+
+  it("a snooze holds everything but wake_up for 30 simulated minutes, then lets pings through", () => {
+    const match = matches["mi-csk-2019-final"];
+    const rules = [{ kind: "every", event: "wicket", urgency: "come_now" }];
+    const all = replayPings(match, rules, { thresholds, budget: 99, cooldown: 0 }).delivered;
+    const from = all[0].ballIndex;
+    const until = addMinutes(match.balls[from].clock, 30);
+    const snoozed = replayPings(match, rules, { thresholds, budget: 99, cooldown: 0, snoozes: [{ fromBall: from, until }] });
+    // Nothing between the snooze and its end; everything after it still arrives.
+    const start = match.balls[from].clock;
+    snoozed.delivered.slice(1).forEach((ping) => expect(inQuietHours(match.balls[ping.ballIndex].clock, until, start)).toBe(false));
+    expect(snoozed.held.some((ping) => ping.why === "snoozed")).toBe(true);
+    expect(snoozed.delivered.length).toBeGreaterThan(1);
+    const wake = replayPings(match, [{ ...rules[0], urgency: "wake_up" }], { thresholds, budget: 99, cooldown: 0, snoozes: [{ fromBall: from, until }] });
+    expect(wake.held.some((ping) => ping.why === "snoozed")).toBe(false);
+    expect(addMinutes("23:45", 30)).toBe("00:15");
   });
 
   it("never sends more than the budget", () => {

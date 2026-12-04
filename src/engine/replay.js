@@ -83,6 +83,15 @@ const eventsBetween = (match, i, j) => {
 };
 
 /**
+ * The index of the ball written in cricket notation, e.g. (2, "19.1") = the first ball of the
+ * chase's 20th over. Used to place the human labels (labels/<id>.json). -1 if there's no such ball.
+ * @param {Match} match
+ * @param {number} innings
+ * @param {string} at
+ */
+const findBall = (match, innings, at) => match.balls.findIndex((ball) => ball.innings === innings && ballLabel(ball) === at);
+
+/**
  * A replay controller: holds the current ball and a timer, and tells subscribers when it moves.
  * React reads it through useSyncExternalStore; tests drive it with fake timers.
  *
@@ -186,5 +195,6 @@ export {
   battingTeam,
   scoreLine,
   eventsBetween,
+  findBall,
   createReplay,
 };

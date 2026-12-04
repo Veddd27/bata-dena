@@ -15,14 +15,14 @@ export default function WinBar({ match, ball }) {
         <span>
           {teamShort(match.battingFirst)} {first}%
         </span>
-        <span className="text-slate-400">win chance</span>
+        <span className="text-mist">win chance</span>
         <span>
           {100 - first}% {teamShort(match.chasing)}
         </span>
       </div>
-      <div className="mt-1 flex h-3 overflow-hidden rounded-full bg-slate-800">
-        <div className="bg-sky-500 transition-all duration-150" style={{ width: `${first}%` }} />
-        <div className="flex-1 bg-emerald-500" />
+      <div className="mt-1 flex h-3 overflow-hidden rounded-full bg-stand">
+        <div className="bg-home transition-all duration-150" style={{ width: `${first}%` }} />
+        <div className="flex-1 bg-flood" />
       </div>
     </div>
   );

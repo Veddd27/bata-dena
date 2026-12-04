@@ -99,6 +99,166 @@
     ],
     "watchNext": "V Kohli and HH Pandya at crease, Haris Rauf bowling last over"
   },
+  "english|{\"direction\":\"trouble\",\"kind\":\"drama\",\"level\":\"high\",\"side\":\"India\",\"urgency\":\"come_now\"}|-1>136": {
+    "title": "India in early trouble at 7/1",
+    "body": "KL Rahul bowled by Naseem Shah at 1.5 overs, India 7/1 needing 153 off 109",
+    "catchup": [
+      "Since start: 166 runs, 9 wickets fell",
+      "Babar Azam lbw at 1.1, Rizwan caught at 3.6",
+      "Big over 21 runs by AR Patel at 12th over"
+    ],
+    "watchNext": "RG Sharma on 3 runs, Naseem Shah bowling with 3.1 overs left"
+  },
+  "english|{\"direction\":\"trouble\",\"kind\":\"drama\",\"level\":\"high\",\"side\":\"India\",\"urgency\":\"come_now\"}|136>244": {
+    "title": "India in trouble at 147/5",
+    "body": "India need 13 off 3 balls, Kohli 76, Karthik 1 now",
+    "catchup": [
+      "140 runs and 4 wickets fell since 2nd innings 1.5 overs",
+      "Biggest over: 20 runs off Nawaz at 12th over",
+      "Win chance dropped from 64% to 93% for Pakistan"
+    ],
+    "watchNext": "Kohli and Karthik face Nawaz needing 13 off 3 balls"
+  },
+  "english|{\"event\":\"walks_in\",\"kind\":\"player\",\"player\":\"V Kohli\",\"runs\":null,\"urgency\":\"come_now\"}|-1>137": {
+    "title": "Kohli walks in at 7/1 in 2 overs",
+    "body": "India 7/1 (2.0), need 153 off 108 balls now",
+    "catchup": [
+      "166 runs and 9 wickets fell since start",
+      "Babar Azam lbw at 1.1, Shaheen caught and bowled at 19.2",
+      "Pakistan win chance up from 50% to 65% now"
+    ],
+    "watchNext": "Kohli and Sharma at crease vs Naseem Shah bowling"
+  },
+  "english|{\"kind\":\"phase\",\"phase\":\"result\",\"urgency\":\"glance\"}|-1>250": {
+    "title": "India wins T20 World Cup clash!",
+    "body": "India reached 160/6 in 20 overs, surpassing Pakistan's target.",
+    "catchup": [
+      "319 runs scored and 14 wickets fell since start.",
+      "Babar Azam lbw early, Kohli scored 82 in chase.",
+      "Big over 12 yielded 21 runs, tight start from B Kumar."
+    ],
+    "watchNext": "Match over, India clinched the win with Kohli's 82."
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|-1>2": {
+    "title": "Match shuru ho gaya, high drama!",
+    "body": "PAK 0/0 (0.3 overs), 8 big moments expected abhi!",
+    "catchup": [
+      "Match start hua abhi, koi run ya wicket nahi",
+      "Rizwan ne 3 balls khele, Babar abhi crease pe hai",
+      "Win chance India 58%, Pakistan 42% abhi"
+    ],
+    "watchNext": "B Kumar bowling kar raha hai, tension high hai abhi"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|126>138": {
+    "title": "Wicket gir gaya, Rahul bowled!",
+    "body": "IND 7/1 (2.1), 153 runs chahiye ab 107 balls mein",
+    "catchup": [
+      "2nd innings 0.1 se 7 runs bane, 1 wicket gira",
+      "KL Rahul bowled by Naseem Shah at 1.5 over",
+      "Naseem Shah ne 2 runs diye aur 1 wicket liya in over 2"
+    ],
+    "watchNext": "Sharma aur Kohli crease pe, Shaheen Shah Afridi bowling kar rahe hain"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|138>211": {
+    "title": "India needs 67 off 34 balls!",
+    "body": "IND 93/4 at 14.2 overs, big drama now!",
+    "catchup": [
+      "Since 2.1 overs: 86 runs scored, 3 wickets fell",
+      "RG Sharma, SA Yadav caught by Haris Rauf, AR Patel run out",
+      "Biggest over: 12th by Nawaz 20 runs, quietest: 7th by Shadab Khan"
+    ],
+    "watchNext": "Kohli and Pandya at crease, Naseem Shah bowling, tight chase ongoing"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|2>126": {
+    "title": "Match start, India chasing 160!",
+    "body": "IND 0/0 (0.1), Shaheen Afridi bowling. High drama alert abhi!",
+    "catchup": [
+      "Missed 159 runs aur 8 wickets gir gaye since 0.3 1st innings.",
+      "Babar Azam lbw Arshdeep pe pehla wicket hua 1.1 pe.",
+      "HH Pandya ne teen wickets liye, over 14 mein 2 runs bhi diye."
+    ],
+    "watchNext": "KL Rahul aur RG Sharma crease pe, Shaheen Afridi bowling start."
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|211>241": {
+    "title": "Bhai, final over drama shuru!",
+    "body": "IND 144/4, 16 runs chahiye 6 balls mein abhi!",
+    "catchup": [
+      "14.2 se ab tak 51 runs bane bina wicket giraye",
+      "Shaheen ne 18th over mein 17 runs diye, full pressure!",
+      "Naseem ka 17th over tha thoda quiet, sirf 6 runs diye"
+    ],
+    "watchNext": "Kohli aur Pandya crease pe, Haris Rauf bowling kar raha hai"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|-1>2": {
+    "title": "Match shuru, tension high!",
+    "body": "PAK 0/0 (0.3), abhi abhi shuru hua match, drama expected!",
+    "catchup": [
+      "Match start hua, abhi tak koi run nahi bana.",
+      "Koi wicket nahi gira, dono openers crease pe hain.",
+      "Win chance India ke 58%, Pakistan ke 42% abhi."
+    ],
+    "watchNext": "B Kumar bowling kar rahe, Rizwan aur Babar crease pe."
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|126>136": {
+    "title": "Rahul bowled! Match abhi tight hai",
+    "body": "IND 7/1 (1.5), 153 runs needed abhi 109 balls mein, high drama!",
+    "catchup": [
+      "Since 0.1, 7 runs bane aur 1 wicket gira",
+      "KL Rahul bowled by Naseem Shah at 1.5",
+      "Win chance Pakistan badha 51% se 64% tak"
+    ],
+    "watchNext": "Sharma at crease, Naseem Shah bowling, match tight hai"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|136>211": {
+    "title": "Bhai, match tight ho gaya! 93/4 at 14.2",
+    "body": "India needs 67 off 34 balls, pressure high abhi!",
+    "catchup": [
+      "Miss kiya 86 runs aur 3 wickets gir gaye since 1.5 overs",
+      "RG Sharma, SA Yadav caught by Haris Rauf, AR Patel run out",
+      "Nawaz ne 12th over me 20 runs diye, Shadab ne 7th over me ek wicket liya"
+    ],
+    "watchNext": "Kohli aur Pandya crease pe, Naseem Shah bowling kar raha hai"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|2>126": {
+    "title": "Match start ho gaya, India chasing 160",
+    "body": "India 0/0 (0.1), Shaheen Afridi bowling, abhi abhi shuru hua match",
+    "catchup": [
+      "Pakistan ne pehle innings me 159 runs banaye",
+      "8 wickets gir chuke hain, Babar Azam lbw out hua",
+      "Bade shots bhi lage, 12 chaar aur 6 chhakke mare gaye"
+    ],
+    "watchNext": "KL Rahul aur RG Sharma crease pe, Shaheen Afridi bowling kar rahe hain"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|211>241": {
+    "title": "Bhai, last 6 balls mein 16 chahiye!",
+    "body": "IND 144/4 at 19.0 overs, 16 runs needed off 6 balls. Drama high!",
+    "catchup": [
+      "From 14.2, 51 runs scored, no wickets lost.",
+      "Big over 18 by Shaheen: 17 runs!",
+      "Win chance India 22% to 45%, Pak 78% to 55% now."
+    ],
+    "watchNext": "Kohli (74) and Pandya (40) at crease, Rauf bowling final over."
+  },
+  "hinglish|{\"direction\":\"trouble\",\"kind\":\"drama\",\"level\":\"high\",\"side\":\"India\",\"urgency\":\"come_now\"}|-1>136": {
+    "title": "KL Rahul out! India in trouble now",
+    "body": "IND 7/1 (1.5), 153 runs needed off 109 balls, pressure badh raha hai",
+    "catchup": [
+      "Start se 166 runs aur 9 wickets gir chuke",
+      "Babar Azam lbw 1.1 pe, Shaheen caught and bowled 19.2 pe",
+      "Win chance India ka 50% se gir ke 36% ho gaya ab"
+    ],
+    "watchNext": "RG Sharma crease pe, Naseem Shah bowling, game tight hai"
+  },
+  "hinglish|{\"direction\":\"trouble\",\"kind\":\"drama\",\"level\":\"high\",\"side\":\"India\",\"urgency\":\"come_now\"}|136>244": {
+    "title": "India ko aakhri 3 balls mein 13 chahiye!",
+    "body": "IND 147/5 (19.3), 13 runs off 3 balls, tension high abhi!",
+    "catchup": [
+      "2nd innings 1.5 se 140 runs bane, 4 wickets gir gaye",
+      "RG Sharma, SA Yadav, AR Patel, HH Pandya out ho chuke",
+      "Mohammad Nawaz ka 20 runs ka over sabse bada tha"
+    ],
+    "watchNext": "Kohli aur Karthik crease pe, Nawaz bowling, abhi drama shuru!"
+  },
   "hinglish|{\"event\":\"walks_in\",\"kind\":\"player\",\"player\":\"V Kohli\",\"runs\":null,\"urgency\":\"come_now\"}|-1>137": {
     "title": "Kohli aa gaye crease pe!",
     "body": "IND 7/1 (2.0), 153 runs chahiye ab 108 balls mein",
@@ -109,74 +269,14 @@
     ],
     "watchNext": "Kohli aur Sharma crease pe, Naseem Shah bowling kar rahe hain"
   },
-  "hinglish|{\"event\":\"wicket\",\"kind\":\"every\",\"urgency\":\"glance\"}|-1>7": {
-    "title": "Babar Azam lbw! Early wicket for India",
-    "body": "PAK 1/1 (1.1), Babar out lbw to Arshdeep. Abhi tension hai!",
+  "hinglish|{\"kind\":\"phase\",\"phase\":\"result\",\"urgency\":\"glance\"}|-1>250": {
+    "title": "India jeet gayi! Match khatam",
+    "body": "IND 160/6 (20.0) target 160, jeet pakki abhi",
     "catchup": [
-      "Match start se 1 run bana, 1 wicket gir gaya.",
-      "Babar Azam lbw out, bowler Arshdeep Singh ne pakda.",
-      "Pehla over B Kumar ne kiya, sirf 1 run diya."
+      "Match start se 319 runs, 14 wicket gire",
+      "Babar Azam lbw Arshdeep, KL Rahul bowled Naseem",
+      "Pandya, Nawaz ne bhi wickets liye, tight game tha"
     ],
-    "watchNext": "Mohammad Rizwan crease pe, Arshdeep bowling jaari hai."
-  },
-  "hinglish|{\"event\":\"wicket\",\"kind\":\"every\",\"urgency\":\"glance\"}|121>136": {
-    "title": "KL Rahul bowled by Naseem!",
-    "body": "IND 7/1 at 1.5 overs, 153 needed off 109 balls now.",
-    "catchup": [
-      "Since 19.2, 15 runs scored, 1 wicket fallen.",
-      "KL Rahul bowled by Naseem Shah at 1.5 overs.",
-      "Biggest over 1 by Shaheen, 5 runs, no wickets."
-    ],
-    "watchNext": "RG Sharma on 3 off 3, Naseem Shah bowling, pressure on India."
-  },
-  "hinglish|{\"event\":\"wicket\",\"kind\":\"every\",\"urgency\":\"glance\"}|25>76": {
-    "title": "Iftikhar lbw by Shami!",
-    "body": "PAK 91/3 at 12.2 overs, wicket falls now",
-    "catchup": [
-      "From 3.6 overs: 76 runs, 1 wicket lost",
-      "Iftikhar Ahmed lbw to Shami at 12.2",
-      "Biggest over 12 by AR Patel, 21 runs"
-    ],
-    "watchNext": "Shan Masood on crease, Shami bowling"
-  },
-  "hinglish|{\"event\":\"wicket\",\"kind\":\"every\",\"urgency\":\"glance\"}|7>25": {
-    "title": "Rizwan caught out, PAK 15/2!",
-    "body": "Wicket alert! Rizwan caught by Arshdeep at 3.6, score 15/2",
-    "catchup": [
-      "Since 1.1: 14 runs, 1 wicket down",
-      "Rizwan caught by Arshdeep in 4th over",
-      "Biggest over: 5 runs, 1 wicket by Arshdeep"
-    ],
-    "watchNext": "Shan Masood on crease, Arshdeep bowling, pressure on PAK"
-  },
-  "hinglish|{\"event\":\"wicket\",\"kind\":\"every\",\"urgency\":\"glance\"}|76>98": {
-    "title": "Pandya ne 3 wickets liye!",
-    "body": "PAK 115/6 at 15.5 overs, Nawaz caught by Pandya!",
-    "catchup": [
-      "Last seen at 12.2, 24 runs and 3 wickets lost since then.",
-      "Pandya took 3 wickets, including Shadab, Haider, Nawaz.",
-      "Biggest over was Ashwin's 8 runs; quietest was Pandya's 2 runs with 2 wickets."
-    ],
-    "watchNext": "Masood on 37, Pandya to bowl last ball of his spell."
-  },
-  "hinglish|{\"event\":\"wicket\",\"kind\":\"every\",\"urgency\":\"glance\"}|98>121": {
-    "title": "Shaheen Afridi caught and bowled!",
-    "body": "PAK 151/8 at 19.2 overs, wicket falls now!",
-    "catchup": [
-      "Since 15.5 overs, 36 runs added, 2 wickets down",
-      "Asif Ali caught by Arshdeep at 16.4, big 14-run over at 19",
-      "Win chance shifted: Pak 43% to 37%, Ind 57% to 63%"
-    ],
-    "watchNext": "Shan Masood on crease, B Kumar bowling last balls"
-  },
-  "hinglish|{\"kind\":\"phase\",\"phase\":\"last_over\",\"urgency\":\"come_now\"}|-1>242": {
-    "title": "Last over tension! 16 runs needed",
-    "body": "IND 144/5 at 19.1, 16 runs needed off 5 balls. Abhi last over chal raha hai!",
-    "catchup": [
-      "Match started, 303 runs total ab tak.",
-      "13 wickets gir chuke hain dono innings mein.",
-      "HH Pandya out caught at 19.1, Kohli still batting."
-    ],
-    "watchNext": "Kohli crease pe, Nawaz bowling, abhi pressure high hai."
+    "watchNext": "Match khatam, India ne jeet pakki ki hai"
   }
 }

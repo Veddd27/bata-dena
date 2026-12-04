@@ -16,9 +16,9 @@ const METRIC_LABELS = {
 };
 const OP_SYMBOLS = { lt: "<", lte: "≤", eq: "=", gte: "≥", gt: ">" };
 const URGENCY = {
-  glance: { label: "glance", className: "bg-slate-700 text-slate-200" },
-  come_now: { label: "come now", className: "bg-amber-400 text-slate-950" },
-  wake_up: { label: "wake me", className: "bg-red-500 text-white" },
+  glance: { label: "glance", className: "bg-line text-chalk" },
+  come_now: { label: "come now", className: "bg-flood text-night" },
+  wake_up: { label: "wake me", className: "bg-siren text-night" },
 };
 
 /** One rule in plain words, e.g. "V Kohli walks in" or "South Africa: need ≤ 19, balls left ≤ 12". */
@@ -47,19 +47,19 @@ const describeRule = (rule) => {
  * @param {{ rules: Rule[], quiet: { until: string|null, allowWakeUp: boolean }, onRemove: (index: number) => void }} props
  */
 export default function RuleChips({ rules, quiet, onRemove }) {
-  if (!rules.length) return <p className="text-sm text-slate-500">No alerts yet. Type a request or tap a preset.</p>;
+  if (!rules.length) return <p className="text-sm text-mist">No alerts yet. Tap a preset or type a request; until then I only ping when it matters.</p>;
   return (
     <div className="flex flex-col gap-2">
       <ul className="flex flex-wrap gap-2">
         {rules.map((rule, index) => (
-          <li key={JSON.stringify(rule)} className="flex items-center gap-2 rounded-full border border-slate-700 bg-slate-900 py-1 pl-3 pr-1 text-sm">
+          <li key={JSON.stringify(rule)} className="flex items-center gap-2 rounded-full border border-line bg-stand py-1 pl-3 pr-1 text-sm">
             <span>{describeRule(rule)}</span>
             <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${URGENCY[rule.urgency].className}`}>{URGENCY[rule.urgency].label}</span>
             <button
               type="button"
               aria-label={`Remove alert: ${describeRule(rule)}`}
               onClick={() => onRemove(index)}
-              className="rounded-full px-2 text-slate-400 hover:bg-slate-700 hover:text-white"
+              className="rounded-full px-2 text-mist hover:bg-line hover:text-chalk"
             >
               ×
             </button>
@@ -67,7 +67,7 @@ export default function RuleChips({ rules, quiet, onRemove }) {
         ))}
       </ul>
       {quiet.until && (
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-mist">
           Quiet until {quiet.until} IST{quiet.allowWakeUp ? ", unless it's a wake-me alert" : ", no exceptions"}.
         </p>
       )}

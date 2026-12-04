@@ -32,9 +32,9 @@ const BatterLine = ({ name, figures, onStrike }) => (
 export default function Scoreboard({ match, ball }) {
   if (!ball) {
     return (
-      <div className="rounded-lg bg-slate-900 p-4">
+      <div>
         <div className="text-lg font-semibold">{match.title}</div>
-        <div className="text-slate-400">
+        <div className="text-mist">
           {match.venue}. Starts {match.startIST} IST, {match.battingFirst} bat first.
         </div>
       </div>
@@ -43,12 +43,12 @@ export default function Scoreboard({ match, ball }) {
 
   const bowler = ball.bowlers[ball.bowler];
   return (
-    <div className="rounded-lg bg-slate-900 p-4">
+    <div>
       <div className="flex items-baseline justify-between">
         <div className="text-2xl font-bold tabular-nums">{scoreLine(ball, match)}</div>
-        <div className="text-sm text-slate-400 tabular-nums">{ball.clock} IST</div>
+        <div className="text-sm text-mist tabular-nums">{ball.clock} IST</div>
       </div>
-      <div className="mt-1 text-sm text-amber-300">
+      <div className="mt-1 text-sm text-flood">
         {ballLabel(ball)}: {describeBall(ball)}
       </div>
       <div className="mt-3 grid gap-4 text-sm sm:grid-cols-2">
