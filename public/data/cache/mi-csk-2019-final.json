@@ -19,6 +19,26 @@
     ],
     "watchNext": "Watson on 33 off 29, Chahar bowling; CSK needs 80 off 64"
   },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|181>219": {
+    "title": "CSK 99/4 at 15.3, tense chase!",
+    "body": "CSK need 51 off 27 balls, MI win chance up to 66% now.",
+    "catchup": [
+      "Since 9.2, 29 runs added, 2 wickets lost.",
+      "Rayudu caught by Bumrah at 10.3, Dhoni run out at 12.4.",
+      "Big over 12: Chahar gave 6 runs, quiet over 11: 1 run, 1 wicket."
+    ],
+    "watchNext": "Watson (46) and Bravo (12) face Malinga with 51 needed from 27."
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|219>236": {
+    "title": "CSK 133/5 need 17 off 10!",
+    "body": "Drama alert! Bravo out caught by Bumrah at 18.2 overs.",
+    "catchup": [
+      "Since 15.3 overs: 34 runs, 1 wicket lost",
+      "Bravo caught by Bumrah, Watson on 76 off 56",
+      "Big 20-run over from KH Pandya at 18th over"
+    ],
+    "watchNext": "Watson on strike, Bumrah bowling, tense finish with 17 needed"
+  },
   "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|4>146": {
     "title": "Du Plessis stumped at 3.6!",
     "body": "CSK 33/1 after 4.0 overs, need 117 off 96. High drama now!",
@@ -49,6 +69,26 @@
     ],
     "watchNext": "Watson on 33 off 29, Chahar bowling with 2.4 overs left"
   },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|181>219": {
+    "title": "CSK 99/4 need 51 off 27!",
+    "body": "CSK 99/4 at 15.3, big swing in win chances, wake up now!",
+    "catchup": [
+      "Since 9.2, 29 runs added, 2 wickets fell",
+      "Rayudu caught by Bumrah at 10.3, Dhoni run out at 12.4",
+      "2 fours, 1 six hit, biggest over 12 by Chahar 6 runs"
+    ],
+    "watchNext": "Watson 46(43) and Bravo 12(11) face Malinga, need 51 off 27"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|219>236": {
+    "title": "CSK 133/5, tense chase at 18.2",
+    "body": "CSK 133/5 need 17 off 10 balls. Wake up, big drama!",
+    "catchup": [
+      "Since 15.3, 34 runs scored, 1 wicket fell.",
+      "DJ Bravo caught by Bumrah at 18.2.",
+      "Big over 18 by KH Pandya scored 20 runs."
+    ],
+    "watchNext": "SR Watson batting, Bumrah bowling. Tight finish ahead."
+  },
   "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|4>7": {
     "title": "Mumbai Indians steady start at 4/0",
     "body": "MI 4/0 after 1.2 overs, chasing Chennai Super Kings",
@@ -78,6 +118,16 @@
       "CSK win chance dropped from 84% to 54%"
     ],
     "watchNext": "Watson on 35 off 32, Bumrah bowling with 2.3 overs left"
+  },
+  "english|{\"direction\":\"trouble\",\"kind\":\"drama\",\"level\":\"high\",\"side\":\"Chennai Super Kings\",\"urgency\":\"come_now\"}|188>244": {
+    "title": "CSK 146/6 need 4 off 2!",
+    "body": "Watson run out, CSK in trouble now, 4 runs needed from 2 balls",
+    "catchup": [
+      "Since 10.3: 73 runs, 3 wickets fell",
+      "Dhoni, Bravo and Watson dismissed",
+      "Biggest over 20 runs by Malinga at 16th"
+    ],
+    "watchNext": "Jadeja on strike, Malinga bowling last over, tense finish"
   },
   "english|{\"event\":\"walks_in\",\"kind\":\"player\",\"player\":\"MS Dhoni\",\"runs\":null,\"urgency\":\"come_now\"}|-1>189": {
     "title": "Dhoni walks in at 73/3",
@@ -119,6 +169,26 @@
     ],
     "watchNext": "Watson on crease, Chahar bowling, pressure hai ab"
   },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|181>219": {
+    "title": "CSK mehnat kar raha hai, 99/4 15.3 pe",
+    "body": "CSK ko 51 chahiye 27 balls mein, MI ka chance badha abhi",
+    "catchup": [
+      "9.2 se 29 runs aur 2 wickets gaye hain",
+      "Rayudu caught 10.3 pe, Dhoni run out 12.4 pe",
+      "12th over mein 6 runs, 11th over mein 1 run aur 1 wicket"
+    ],
+    "watchNext": "Watson aur Bravo crease pe, Malinga bowling, pressure high"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|219>236": {
+    "title": "CSK 133/5, 17 runs needed in 10 balls!",
+    "body": "Drama alert! Bravo out caught, MI's win chance up to 29%.",
+    "catchup": [
+      "Since 15.3 overs, 34 runs scored, 1 wicket lost.",
+      "Bravo caught by Bumrah at 18.2, 2 fours & 3 sixes hit.",
+      "Big over 18 by Pandya gave 20 runs, quiet over 17 by Bumrah."
+    ],
+    "watchNext": "Watson on crease, Bumrah bowling, 17 needed off 10 balls."
+  },
   "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|4>146": {
     "title": "Du Plessis out! CSK 33/1 at 4 overs",
     "body": "CSK needs 117 off 96 balls. High drama now, ping for you!",
@@ -149,6 +219,26 @@
     ],
     "watchNext": "Watson crease pe, Chahar bowling, abhi run rate sambhalna hai."
   },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|181>219": {
+    "title": "CSK 99/4, 51 needed off 27!",
+    "body": "High drama! Win chance MI 66%, CSK 34% abhi",
+    "catchup": [
+      "Since 9.2, 29 runs and 2 wickets down",
+      "Rayudu caught at 10.3, Dhoni run out at 12.4",
+      "Biggest over 12 by Chahar 6 runs, quiet 11 by Bumrah 1 run"
+    ],
+    "watchNext": "Watson 46(43) & Bravo 12(11) vs Malinga 2.3 overs, 1.3 left"
+  },
+  "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|219>236": {
+    "title": "Drama alert! CSK 133/5, 17 off 10",
+    "body": "CSK need 17 runs from 10 balls, high drama now!",
+    "catchup": [
+      "Since 15.3, 34 runs scored, 1 wicket lost",
+      "DJ Bravo out caught by Bumrah at 18.2",
+      "Big over 18 by KH Pandya, 20 runs!"
+    ],
+    "watchNext": "SR Watson on strike, Bumrah bowling 0.4 overs left"
+  },
   "hinglish|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|4>7": {
     "title": "MI start kar diye cautiously",
     "body": "MI 4/0 after 1.2 overs, thoda drama chal raha hai abhi",
@@ -178,6 +268,16 @@
       "Win chance dropped from 84% to 54% for CSK"
     ],
     "watchNext": "Watson on strike, Bumrah bowling, pressure on CSK now"
+  },
+  "hinglish|{\"direction\":\"trouble\",\"kind\":\"drama\",\"level\":\"high\",\"side\":\"Chennai Super Kings\",\"urgency\":\"come_now\"}|188>244": {
+    "title": "CSK in tension, 4 runs off 2 balls!",
+    "body": "CSK 146/6 at 19.4, need 4 runs from last 2 balls. High drama!",
+    "catchup": [
+      "Since 10.3, 73 runs & 3 wickets fell.",
+      "Dhoni run out at 12.4, Bravo caught at 18.2.",
+      "Watson run out now at 19.4, win chance dropped."
+    ],
+    "watchNext": "Jadeja on strike, Malinga to bowl last 2 balls."
   },
   "hinglish|{\"event\":\"walks_in\",\"kind\":\"player\",\"player\":\"MS Dhoni\",\"runs\":null,\"urgency\":\"come_now\"}|-1>189": {
     "title": "Dhoni aa gaye crease pe!",

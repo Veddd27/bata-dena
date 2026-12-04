@@ -116,6 +116,12 @@ def main():
         "chaiRisk": {f"p{p}": round(float(np.percentile(chais, p)), 4) for p in PERCENTILES},
         "source": f"{len(swings)} balls from {N_THRESHOLD_MATCHES} random held-out matches, {N_SIMS} simulations each",
     }
+    # Keep the ping-policy tuning from scripts/eval.js (done by hand on ind-pak-2022): it is not
+    # derived from the simulation, so re-running this step must not wipe it.
+    if THRESHOLDS.exists():
+        previous = json.loads(THRESHOLDS.read_text(encoding="utf-8"))
+        if "tuning" in previous:
+            thresholds["tuning"] = previous["tuning"]
     THRESHOLDS.write_text(json.dumps(thresholds, indent=2) + "\n", encoding="utf-8")
 
     print("\nThresholds (saved to public/data/thresholds.json)")

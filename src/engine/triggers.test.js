@@ -180,7 +180,7 @@ describe("policy", () => {
     }, 0);
     const gaps = (pings) => pings.slice(1).map((ping, k) => legalIndex[ping.ballIndex] - legalIndex[pings[k].ballIndex]);
 
-    const glance = replayPings(match, [{ kind: "every", event: "boundary", urgency: "glance" }], { thresholds, budget: 99 });
+    const glance = replayPings(match, [{ kind: "every", event: "boundary", urgency: "glance" }], { thresholds, budget: 99, cooldown: COOLDOWN_LEGAL_BALLS });
     expect(glance.held.some((ping) => ping.why === "cooldown")).toBe(true);
     gaps(glance.delivered).forEach((gap) => expect(gap).toBeGreaterThanOrEqual(COOLDOWN_LEGAL_BALLS));
 
@@ -203,6 +203,25 @@ describe("policy", () => {
     const wake = replayPings(match, [{ ...rules[0], urgency: "wake_up" }], { thresholds, budget: 99, cooldown: 0, snoozes: [{ fromBall: from, until }] });
     expect(wake.held.some((ping) => ping.why === "snoozed")).toBe(false);
     expect(addMinutes("23:45", 30)).toBe("00:15");
+  });
+
+  it("uses the cooldown and escalate tuned in thresholds.json unless told otherwise", () => {
+    const match = matches["ind-pak-2022"];
+    const rules = [{ kind: "drama", level: "high", side: null, direction: "any", urgency: "come_now" }];
+    const untuned = { ...thresholds, tuning: undefined };
+    const swingAt = (ping) => match.balls[ping.ballIndex].swing;
+
+    // Untuned: once told, a rising chase stays silent until swing falls back under the level.
+    const before = replayPings(match, rules, { thresholds: untuned }).delivered;
+    // Tuned: a ping again once swing has doubled since the last one (thresholds.tuning.escalate).
+    const after = replayPings(match, rules, { thresholds }).delivered;
+    expect(thresholds.tuning).toMatchObject({ tunedOn: "ind-pak-2022", escalate: 2 });
+    const escalated = after.filter((ping, k) => k > 0 && swingAt(ping) >= swingAt(after[k - 1]) * thresholds.tuning.escalate);
+    expect(escalated.length).toBeGreaterThan(0);
+    expect(after.map((p) => p.ballIndex)).not.toEqual(before.map((p) => p.ballIndex));
+
+    // An explicit option still wins over the tuned value.
+    expect(replayPings(match, rules, { thresholds, escalate: null, cooldown: COOLDOWN_LEGAL_BALLS }).delivered).toEqual(before);
   });
 
   it("never sends more than the budget", () => {

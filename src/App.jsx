@@ -6,6 +6,7 @@ import DramaCurve from "./components/DramaCurve.jsx";
 import MatchPicker from "./components/MatchPicker.jsx";
 import MatchSummary from "./components/MatchSummary.jsx";
 import PhoneStage from "./components/PhoneStage.jsx";
+import ProofTable from "./components/ProofTable.jsx";
 import { pingKey } from "./components/pingText.js";
 import RequestPanel from "./components/RequestPanel.jsx";
 import Scoreboard from "./components/Scoreboard.jsx";
@@ -42,6 +43,7 @@ export default function App() {
   const [presets, setPresets] = useState({});
   const [thresholds, setThresholds] = useState(null);
   const [cache, setCache] = useState({});
+  const [proof, setProof] = useState(null);
   const [error, setError] = useState(null);
 
   // The fan's side of things, per match: rules, tone, snoozes, which pings they've opened.
@@ -61,6 +63,10 @@ export default function App() {
     fetchJson("/data/presets.json")
       .then(setPresets)
       .catch((err) => setError(err.message));
+    // The proof table. Missing until scripts/eval.js has run with human labels.
+    fetchJson("/data/eval.json")
+      .then(setProof)
+      .catch(() => setProof(null));
     fetchJson("/data/thresholds.json")
       .then(setThresholds)
       .catch((err) => setError(err.message));
@@ -177,7 +183,11 @@ export default function App() {
             <DramaCurve match={match} index={state.index} baseline={pings.baseline} bataDena={pings.bataDena} labels={LABELS[match.id] ?? []} />
           </section>
 
-          {state.atEnd && <MatchSummary match={match} baselineCount={pings.baseline.length} bataCount={pings.bataDena.length} />}
+          {state.atEnd && (
+            <MatchSummary match={match} baselineCount={pings.baseline.length} bataCount={pings.bataDena.length} proof={proof?.matches.find((m) => m.id === match.id) ?? null} />
+          )}
+
+          <ProofTable report={proof} matchId={match.id} />
         </main>
       )}
 

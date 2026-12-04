@@ -2,10 +2,14 @@
 // happened"; policy.js says "and it's OK to tell them now".
 //
 // The order of checks, cheapest-to-explain first:
-//   1. once:      each rule fires once per player / threshold (drama re-arms once things calm down)
+//   1. once:      each rule fires once per player / threshold (drama re-arms once things calm down,
+//                 or once swing has climbed `escalate` times since its last ping)
 //   2. quiet:     before quiet.until only wake_up gets through, and only if allowWakeUp
-//   3. budget:    at most 6 pings a match; a fan who gets 20 stops reading them
-//   4. cooldown:  nothing within 12 legal balls of the last ping, except wake_up
+//   3. snoozed:   the fan asked for 30 minutes off; only wake_up gets through
+//   4. budget:    at most 6 pings a match; a fan who gets 20 stops reading them
+//   5. cooldown:  nothing within N legal balls of the last ping, except wake_up (12 untuned)
+// `cooldown` and `escalate` default to thresholds.tuning, set by hand on ind-pak-2022 only
+// (see public/data/thresholds.json and scripts/eval.js).
 // Nothing is mutated outside this file: replayPings() owns its state for one run.
 
 import { DRAMA_PERCENTILE, evaluate } from "./triggers.js";
@@ -75,7 +79,14 @@ const onceKey = (ping, rule) => {
 const replayPings = (
   match,
   rules,
-  { quiet = { until: null, allowWakeUp: true }, snoozes = [], thresholds, budget = BUDGET, cooldown = COOLDOWN_LEGAL_BALLS } = {},
+  {
+    quiet = { until: null, allowWakeUp: true },
+    snoozes = [],
+    thresholds,
+    budget = BUDGET,
+    cooldown = thresholds?.tuning?.cooldown ?? COOLDOWN_LEGAL_BALLS,
+    escalate = thresholds?.tuning?.escalate ?? null,
+  } = {},
 ) => {
   if (!match?.balls?.length) throw new Error("replayPings: match has no balls");
   const ctx = { match, thresholds };
@@ -83,14 +94,21 @@ const replayPings = (
   const held = [];
   const fired = new Set();
   const dramaArmed = rules.map(() => true);
+  const dramaLastSwing = rules.map(() => null); // swing when each drama rule last pinged
   let legalSoFar = 0; // across both innings, so a cooldown carries over the innings break
   let lastLegal = null;
 
   match.balls.forEach((ball, i) => {
     if (ball.legal) legalSoFar += 1;
-    // Re-arm a drama rule once swing drops back under its own level.
+    // Re-arm a drama rule once swing drops back under its own level, or (when tuned with
+    // `escalate`) once it has climbed to `escalate` times what it was at the last ping. WHY the
+    // second way: in a tight chase swing never drops back, so without it the fan hears nothing
+    // from the 15th over to the end while the game gets steadily wilder.
     rules.forEach((rule, r) => {
-      if (rule.kind === "drama" && ball.swing < thresholds.swing[DRAMA_PERCENTILE[rule.level]]) dramaArmed[r] = true;
+      if (rule.kind !== "drama") return;
+      const calmedDown = ball.swing < thresholds.swing[DRAMA_PERCENTILE[rule.level]];
+      const climbed = escalate !== null && dramaLastSwing[r] !== null && ball.swing >= dramaLastSwing[r] * escalate;
+      if (calmedDown || climbed) dramaArmed[r] = true;
     });
 
     const pings = evaluate(rules, ball, match.balls[i - 1] ?? null, ctx).sort(
@@ -114,7 +132,10 @@ const replayPings = (
         return;
       }
       if (key) fired.add(key);
-      else dramaArmed[ping.ruleIndex] = false;
+      else {
+        dramaArmed[ping.ruleIndex] = false;
+        dramaLastSwing[ping.ruleIndex] = ball.swing;
+      }
       lastLegal = legalSoFar;
       delivered.push(ping);
     });

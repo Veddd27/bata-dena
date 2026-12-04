@@ -11,5 +11,11 @@
     "p85": 0.769,
     "p95": 0.9005
   },
-  "source": "23628 balls from 100 random held-out matches, 2000 simulations each"
+  "source": "23628 balls from 100 random held-out matches, 2000 simulations each",
+  "tuning": {
+    "tunedOn": "ind-pak-2022",
+    "cooldown": 15,
+    "escalate": 2,
+    "note": "Chosen by sweeping cooldown (6, 9, 12, 15, 18, 24, 30 legal balls) and escalate (off, 1.25, 1.5, 2, 3) against labels/ind-pak-2022.json only. Before: 5 pings, 2 in time. After: 4 pings, 3 in time. The p-values above come from the simulation and were not changed."
+  }
 }

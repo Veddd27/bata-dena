@@ -1,0 +1,388 @@
+{
+  "windows": {
+    "inTimeLegalBalls": [
+      1,
+      12
+    ],
+    "lateLegalBalls": [
+      0,
+      6
+    ]
+  },
+  "request": "tell me when it matters",
+  "rules": [
+    {
+      "kind": "drama",
+      "level": "high",
+      "side": null,
+      "direction": "any",
+      "urgency": "come_now"
+    }
+  ],
+  "tuning": {
+    "tunedOn": "ind-pak-2022",
+    "untouched": [
+      "mi-csk-2019-final",
+      "ind-sa-2024-final"
+    ],
+    "parameters": {
+      "tunedOn": "ind-pak-2022",
+      "cooldown": 15,
+      "escalate": 2,
+      "note": "Chosen by sweeping cooldown (6, 9, 12, 15, 18, 24, 30 legal balls) and escalate (off, 1.25, 1.5, 2, 3) against labels/ind-pak-2022.json only. Before: 5 pings, 2 in time. After: 4 pings, 3 in time. The p-values above come from the simulation and were not changed."
+    },
+    "note": "Thresholds may only be tuned on ind-pak-2022; the other matches are reported as they came out."
+  },
+  "matches": [
+    {
+      "id": "ind-pak-2022",
+      "title": "India v Pakistan, T20 World Cup 2022",
+      "moments": 5,
+      "baseline": {
+        "pings": 19,
+        "inTime": 3,
+        "late": 2,
+        "missed": 0,
+        "unrelated": 11
+      },
+      "bataDena": {
+        "pings": 4,
+        "inTime": 3,
+        "late": 0,
+        "missed": 2,
+        "unrelated": 2
+      },
+      "detail": {
+        "baseline": [
+          {
+            "innings": 1,
+            "at": "1.1",
+            "what": "Arshdeep traps Babar Azam lbw first ball",
+            "ballIndex": 7,
+            "verdict": "late",
+            "leadBalls": 0
+          },
+          {
+            "innings": 1,
+            "at": "11.1",
+            "what": "Iftikhar Ahmed hits Axar Patel for three sixes in one over",
+            "ballIndex": 69,
+            "verdict": "late",
+            "leadBalls": -5
+          },
+          {
+            "innings": 2,
+            "at": "6.1",
+            "what": "Axar Patel run out: India 31/4 chasing 160",
+            "ballIndex": 162,
+            "verdict": "in_time",
+            "leadBalls": 4
+          },
+          {
+            "innings": 2,
+            "at": "18.5",
+            "what": "Kohli hits Haris Rauf for two sixes off the last two balls of the 19th over",
+            "ballIndex": 240,
+            "verdict": "in_time",
+            "leadBalls": 10
+          },
+          {
+            "innings": 2,
+            "at": "19.1",
+            "what": "Last over: Hardik out first ball, no-ball six, byes off the free hit, Karthik stumped, Ashwin wins it",
+            "ballIndex": 242,
+            "verdict": "in_time",
+            "leadBalls": 12
+          }
+        ],
+        "bataDena": [
+          {
+            "innings": 1,
+            "at": "1.1",
+            "what": "Arshdeep traps Babar Azam lbw first ball",
+            "ballIndex": 7,
+            "verdict": "in_time",
+            "leadBalls": 4
+          },
+          {
+            "innings": 1,
+            "at": "11.1",
+            "what": "Iftikhar Ahmed hits Axar Patel for three sixes in one over",
+            "ballIndex": 69,
+            "verdict": "missed",
+            "leadBalls": null
+          },
+          {
+            "innings": 2,
+            "at": "6.1",
+            "what": "Axar Patel run out: India 31/4 chasing 160",
+            "ballIndex": 162,
+            "verdict": "missed",
+            "leadBalls": null
+          },
+          {
+            "innings": 2,
+            "at": "18.5",
+            "what": "Kohli hits Haris Rauf for two sixes off the last two balls of the 19th over",
+            "ballIndex": 240,
+            "verdict": "in_time",
+            "leadBalls": 8
+          },
+          {
+            "innings": 2,
+            "at": "19.1",
+            "what": "Last over: Hardik out first ball, no-ball six, byes off the free hit, Karthik stumped, Ashwin wins it",
+            "ballIndex": 242,
+            "verdict": "in_time",
+            "leadBalls": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "mi-csk-2019-final",
+      "title": "Mumbai Indians v Chennai Super Kings, IPL 2019 final",
+      "moments": 4,
+      "baseline": {
+        "pings": 18,
+        "inTime": 2,
+        "late": 2,
+        "missed": 0,
+        "unrelated": 12
+      },
+      "bataDena": {
+        "pings": 5,
+        "inTime": 2,
+        "late": 1,
+        "missed": 1,
+        "unrelated": 3
+      },
+      "detail": {
+        "baseline": [
+          {
+            "innings": 2,
+            "at": "12.4",
+            "what": "Dhoni run out by Ishan Kishan's direct hit after a long third-umpire check",
+            "ballIndex": 202,
+            "verdict": "late",
+            "leadBalls": 0
+          },
+          {
+            "innings": 2,
+            "at": "17.2",
+            "what": "Watson hits Krunal Pandya for three sixes in the 18th over",
+            "ballIndex": 230,
+            "verdict": "in_time",
+            "leadBalls": 10
+          },
+          {
+            "innings": 2,
+            "at": "18.2",
+            "what": "Bumrah's 19th over: Bravo out, CSK left needing the last over",
+            "ballIndex": 236,
+            "verdict": "late",
+            "leadBalls": 0
+          },
+          {
+            "innings": 2,
+            "at": "19.1",
+            "what": "Malinga's last over: Watson run out, Shardul lbw off the last ball, MI win by 1 run",
+            "ballIndex": 241,
+            "verdict": "in_time",
+            "leadBalls": 5
+          }
+        ],
+        "bataDena": [
+          {
+            "innings": 2,
+            "at": "12.4",
+            "what": "Dhoni run out by Ishan Kishan's direct hit after a long third-umpire check",
+            "ballIndex": 202,
+            "verdict": "missed",
+            "leadBalls": null
+          },
+          {
+            "innings": 2,
+            "at": "17.2",
+            "what": "Watson hits Krunal Pandya for three sixes in the 18th over",
+            "ballIndex": 230,
+            "verdict": "in_time",
+            "leadBalls": 11
+          },
+          {
+            "innings": 2,
+            "at": "18.2",
+            "what": "Bumrah's 19th over: Bravo out, CSK left needing the last over",
+            "ballIndex": 236,
+            "verdict": "late",
+            "leadBalls": 0
+          },
+          {
+            "innings": 2,
+            "at": "19.1",
+            "what": "Malinga's last over: Watson run out, Shardul lbw off the last ball, MI win by 1 run",
+            "ballIndex": 241,
+            "verdict": "in_time",
+            "leadBalls": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "ind-sa-2024-final",
+      "title": "India v South Africa, T20 World Cup 2024 final",
+      "moments": 6,
+      "baseline": {
+        "pings": 19,
+        "inTime": 5,
+        "late": 1,
+        "missed": 0,
+        "unrelated": 5
+      },
+      "bataDena": {
+        "pings": 4,
+        "inTime": 2,
+        "late": 1,
+        "missed": 3,
+        "unrelated": 2
+      },
+      "detail": {
+        "baseline": [
+          {
+            "innings": 1,
+            "at": "1.4",
+            "what": "Maharaj removes Rohit Sharma and Rishabh Pant in the same over",
+            "ballIndex": 9,
+            "verdict": "late",
+            "leadBalls": 0
+          },
+          {
+            "innings": 2,
+            "at": "1.3",
+            "what": "Bumrah bowls Reeza Hendricks early",
+            "ballIndex": 135,
+            "verdict": "in_time",
+            "leadBalls": 9
+          },
+          {
+            "innings": 2,
+            "at": "14.1",
+            "what": "Klaasen takes 24 off Axar Patel's over: 30 needed off 30",
+            "ballIndex": 212,
+            "verdict": "in_time",
+            "leadBalls": 10
+          },
+          {
+            "innings": 2,
+            "at": "16.1",
+            "what": "Hardik has Klaasen caught behind",
+            "ballIndex": 226,
+            "verdict": "in_time",
+            "leadBalls": 5
+          },
+          {
+            "innings": 2,
+            "at": "17.4",
+            "what": "Bumrah's 18th over: Jansen bowled",
+            "ballIndex": 235,
+            "verdict": "in_time",
+            "leadBalls": 9
+          },
+          {
+            "innings": 2,
+            "at": "19.1",
+            "what": "Last over: Suryakumar's boundary catch removes Miller first ball, India win by 7 runs",
+            "ballIndex": 244,
+            "verdict": "in_time",
+            "leadBalls": 9
+          }
+        ],
+        "bataDena": [
+          {
+            "innings": 1,
+            "at": "1.4",
+            "what": "Maharaj removes Rohit Sharma and Rishabh Pant in the same over",
+            "ballIndex": 9,
+            "verdict": "missed",
+            "leadBalls": null
+          },
+          {
+            "innings": 2,
+            "at": "1.3",
+            "what": "Bumrah bowls Reeza Hendricks early",
+            "ballIndex": 135,
+            "verdict": "missed",
+            "leadBalls": null
+          },
+          {
+            "innings": 2,
+            "at": "14.1",
+            "what": "Klaasen takes 24 off Axar Patel's over: 30 needed off 30",
+            "ballIndex": 212,
+            "verdict": "missed",
+            "leadBalls": null
+          },
+          {
+            "innings": 2,
+            "at": "16.1",
+            "what": "Hardik has Klaasen caught behind",
+            "ballIndex": 226,
+            "verdict": "late",
+            "leadBalls": 0
+          },
+          {
+            "innings": 2,
+            "at": "17.4",
+            "what": "Bumrah's 18th over: Jansen bowled",
+            "ballIndex": 235,
+            "verdict": "in_time",
+            "leadBalls": 9
+          },
+          {
+            "innings": 2,
+            "at": "19.1",
+            "what": "Last over: Suryakumar's boundary catch removes Miller first ball, India win by 7 runs",
+            "ballIndex": 244,
+            "verdict": "in_time",
+            "leadBalls": 3
+          }
+        ]
+      }
+    }
+  ],
+  "overall": {
+    "moments": 15,
+    "baseline": {
+      "pings": 56,
+      "inTime": 10,
+      "late": 5,
+      "missed": 0,
+      "unrelated": 28
+    },
+    "bataDena": {
+      "pings": 13,
+      "inTime": 7,
+      "late": 2,
+      "missed": 6,
+      "unrelated": 7
+    }
+  },
+  "untouched": {
+    "moments": 10,
+    "baseline": {
+      "pings": 37,
+      "inTime": 7,
+      "late": 3,
+      "missed": 0,
+      "unrelated": 17
+    },
+    "bataDena": {
+      "pings": 9,
+      "inTime": 4,
+      "late": 2,
+      "missed": 4,
+      "unrelated": 5
+    }
+  },
+  "missingLabels": []
+}
