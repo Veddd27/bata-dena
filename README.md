@@ -1,6 +1,6 @@
 # Bata Dena
 
-**Your friend who watches the match for you.** Live demo: _link added after deploy_
+**Your friend who watches the match for you.** Live demo: **[bata-dena.vercel.app](https://bata-dena.vercel.app)** (no login, works on a phone)
 
 Most fans can't watch a whole match, and normal score apps alert on events (a wicket, a fifty), so they only tell you what you already missed.
 Bata Dena lets you say in plain words what you care about ("Kohli aaye toh bata dena", "wake me only if it gets close").
