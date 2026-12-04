@@ -1,0 +1,9 @@
+# What `vercel deploy` from a laptop must NOT upload. Git deploys only see committed files anyway;
+# this keeps CLI deploys the same: no secrets, no raw cricket data, no local tooling.
+.env*
+!.env.example
+ml/
+docs/ball-lookup.md
+node_modules/
+dist/
+.claude/
