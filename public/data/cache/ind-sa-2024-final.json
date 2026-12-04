@@ -1,0 +1,102 @@
+{
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|-1>171": {
+    "title": "SA 55/2 at 7.3 overs, tense chase",
+    "body": "South Africa need 122 off 75 balls, Kuldeep bowling now",
+    "catchup": [
+      "Since start: 231 runs, 9 wickets down in total",
+      "India 77% win chance now, was 50% at start",
+      "Big overs, wickets lost; SA 55/2 chasing 177 total"
+    ],
+    "watchNext": "Watch Q de Kock and T Stubbs vs Kuldeep Yadav's spin"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|171>186": {
+    "title": "SA 80/3 at 9.5 overs, tense final!",
+    "body": "South Africa 80/3 need 97 off 61 balls now, big drama!",
+    "catchup": [
+      "Since 7.3 overs: 25 runs, 1 wicket (Stubbs bowled by Patel)",
+      "Three sixes hit, Patel's 9-run over with a wicket key",
+      "Win chance: India 73%, SA 27%, close contest tightens"
+    ],
+    "watchNext": "Q de Kock 30(23) & Klaasen 7(6) face Pandya's over, pressure mounts"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|186>226": {
+    "title": "High drama: SA 151/5 chasing 177",
+    "body": "South Africa need 26 off 23 balls now, wickets falling and tension rising!",
+    "catchup": [
+      "Since 9.5 overs: 71 runs and 2 wickets fell",
+      "Big over 15 by AR Patel scored 24 runs",
+      "Win chance swung from India 73% to South Africa 86%"
+    ],
+    "watchNext": "DA Miller on strike, HH Pandya bowling with 2.5 overs left"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|-1>171": {
+    "title": "High drama in T20 WC final!",
+    "body": "SA 55/2 in 7.3 overs, need 122 off 75. Win chance swings India 77%.",
+    "catchup": [
+      "Since start: 231 runs, 9 wickets down.",
+      "India lost Sharma, Pant early; SA lost Hendricks, Markram.",
+      "Big over 19 gave India 17 runs, SA quiet at over 3."
+    ],
+    "watchNext": "De Kock and Stubbs at crease vs Kuldeep Yadav bowling."
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|171>175": {
+    "title": "SA 68/2 at 8.1 overs, tension high",
+    "body": "SA need 109 off 71 balls, win chance shifts to India 64% now",
+    "catchup": [
+      "Since 7.3 overs, 13 runs added, no wickets lost",
+      "Two sixes hit, no fours, steady progress",
+      "Win chance swung from SA 23% to now 36% only"
+    ],
+    "watchNext": "Stubbs 30(18) and de Kock 28(21) face AR Patel, need quick runs"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|175>186": {
+    "title": "SA 80/3 at 9.5 overs, tense chase",
+    "body": "South Africa need 97 off 61 balls now, big drama alert!",
+    "catchup": [
+      "Since 8.1 overs: 12 runs, 1 wicket lost",
+      "Stubbs bowled by AR Patel at 8.5 overs",
+      "One six hit, no fours in this period"
+    ],
+    "watchNext": "Q de Kock (30) and H Klaasen (7) face HH Pandya now"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|186>226": {
+    "title": "SA 151/5 at 16.1, tense chase!",
+    "body": "South Africa need 26 off 23 balls now, big drama unfolding!",
+    "catchup": [
+      "Since 9.5 overs, 71 runs scored with 2 wickets down.",
+      "Big 24-run over 15 by AR Patel, quiet 4-run over 16 by Bumrah.",
+      "Win chance swung: India 73% to 14%, SA 27% to 86% now."
+    ],
+    "watchNext": "DA Miller on strike, HH Pandya bowling, tight chase heating up!"
+  },
+  "english|{\"kind\":\"phase\",\"phase\":\"result\",\"urgency\":\"glance\"}|-1>250": {
+    "title": "India wins T20 World Cup 2024!",
+    "body": "SA finished 169/8 chasing 177. India clinched it!",
+    "catchup": [
+      "345 runs and 15 wickets fell since start.",
+      "SA fought hard but fell 8 runs short.",
+      "HH Pandya took 3 wickets for 20 runs."
+    ],
+    "watchNext": "Match over. India celebrates their victory."
+  },
+  "hinglish|{\"conditions\":[{\"metric\":\"runs_needed\",\"op\":\"lte\",\"value\":30},{\"metric\":\"balls_left\",\"op\":\"lte\",\"value\":24}],\"kind\":\"match_state\",\"team\":\"South Africa\",\"urgency\":\"wake_up\"}|-1>225": {
+    "title": "South Africa needs 26 in 24 balls!",
+    "body": "SA 151/4 at 16.0 overs, tight chase now. Wake up, match heating!",
+    "catchup": [
+      "Since start: 327 runs, 11 wickets fell.",
+      "Big over 15: AR Patel gave 24 runs, momentum shift.",
+      "Win chance SA 50% to 93%, India 50% to 7% now."
+    ],
+    "watchNext": "DA Miller & Klaasen at crease, Bumrah bowling last over."
+  },
+  "hinglish|{\"event\":\"reaches\",\"kind\":\"player\",\"player\":\"V Kohli\",\"runs\":50,\"urgency\":\"come_now\"}|-1>104": {
+    "title": "Kohli ne 50 run complete kiye!",
+    "body": "India 130/4 at 16.5 overs, Kohli ne half-century maari",
+    "catchup": [
+      "Match shuru se 130 runs aur 4 wickets gir chuke hain",
+      "Sharma, Pant, Yadav aur Patel out ho chuke hain",
+      "Jansen ka over 15 runs ka sabse bada over tha"
+    ],
+    "watchNext": "Kohli aur Dube crease pe, Nortje bowling kar raha hai"
+  }
+}

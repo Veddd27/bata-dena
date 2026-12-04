@@ -192,4 +192,52 @@ const matchContext = (match) => ({
   teams: [match.battingFirst, match.chasing],
 });
 
-export { MAX_TEXT, isClockTime, matchContext, validateRules, validateParseResult, validateParseRequest };
+// ---------------------------------------------------------------------------------------------
+// Narration (F7). The strict schema guarantees the keys and types; the lengths are checked here
+// because they're what makes it fit on a lock screen.
+
+const NARRATION_LIMITS = { title: 40, body: 110, catchup: 100, watchNext: 100 };
+const NARRATION_KEYS = ["title", "body", "catchup", "watchNext"];
+const TONES = ["english", "hinglish"];
+const MAX_FACTS_JSON = 8000;
+
+const checkText = (value, max, path, errors) => {
+  if (typeof value !== "string" || !value.trim()) errors.push(`${path}: must be a non-empty string`);
+  else if (value.length > max) errors.push(`${path}: ${value.length} characters, max ${max}`);
+};
+
+/** @returns {{ ok: boolean, errors: string[] }} */
+const validateNarration = (narration) => {
+  const errors = [];
+  if (!isPlainObject(narration)) return { ok: false, errors: ["narration: must be an object"] };
+  checkKeys(narration, NARRATION_KEYS, "narration", errors);
+  checkText(narration.title, NARRATION_LIMITS.title, "title", errors);
+  checkText(narration.body, NARRATION_LIMITS.body, "body", errors);
+  if (!Array.isArray(narration.catchup) || narration.catchup.length !== 3) errors.push("catchup: must be exactly 3 lines");
+  else narration.catchup.forEach((line, i) => checkText(line, NARRATION_LIMITS.catchup, `catchup[${i}]`, errors));
+  checkText(narration.watchNext, NARRATION_LIMITS.watchNext, "watchNext", errors);
+  return { ok: errors.length === 0, errors };
+};
+
+/** POST /api/narrate body: { facts, tone }. Facts come from the browser, so cap their size. */
+const validateNarrateRequest = (body) => {
+  if (!isPlainObject(body)) return { ok: false, errors: ["body: must be a JSON object"] };
+  const errors = [];
+  if (!isPlainObject(body.facts) || !isPlainObject(body.facts.ping)) errors.push("facts: must be the object buildFacts returns");
+  else if (JSON.stringify(body.facts).length > MAX_FACTS_JSON) errors.push(`facts: over ${MAX_FACTS_JSON} characters`);
+  if (!TONES.includes(body.tone)) errors.push(`tone: must be ${TONES.join(" or ")}`);
+  return errors.length ? { ok: false, errors } : { ok: true, value: { facts: body.facts, tone: body.tone } };
+};
+
+export {
+  MAX_TEXT,
+  NARRATION_LIMITS,
+  TONES,
+  isClockTime,
+  matchContext,
+  validateRules,
+  validateParseResult,
+  validateParseRequest,
+  validateNarration,
+  validateNarrateRequest,
+};

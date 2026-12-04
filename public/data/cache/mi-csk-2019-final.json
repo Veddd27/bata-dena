@@ -1,0 +1,102 @@
+{
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|-1>4": {
+    "title": "Early action in IPL 2019 final",
+    "body": "MI 2/0 after 0.5 overs, high drama alert!",
+    "catchup": [
+      "Match started, MI scored 2 runs",
+      "No wickets lost yet, steady start",
+      "Win chance shifted: MI 44%, CSK 56%"
+    ],
+    "watchNext": "De Kock and Sharma at crease, Chahar bowling"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|146>181": {
+    "title": "CSK 70/2 need 80 off 64",
+    "body": "Raina lbw at 9.2; CSK 70/2 chasing 150 now",
+    "catchup": [
+      "Since 3.6: 37 runs, 1 wicket fell",
+      "Raina out lbw to Chahar at 9.2",
+      "Biggest over 15 by Malinga; quiet 3 runs over by Chahar"
+    ],
+    "watchNext": "Watson on 33 off 29, Chahar bowling; CSK needs 80 off 64"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"come_now\"}|4>146": {
+    "title": "Du Plessis stumped at 3.6!",
+    "body": "CSK 33/1 after 4.0 overs, need 117 off 96. High drama now!",
+    "catchup": [
+      "Since 0.5 innings 1: 180 runs, 9 wickets fell",
+      "Du Plessis out stumped by KH Pandya at 3.6",
+      "CSK win chance rose from 56% to 70% now"
+    ],
+    "watchNext": "SR Watson on 7 off 11, KH Pandya bowling with 2 overs left"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|-1>4": {
+    "title": "MI start cautiously at 2/0",
+    "body": "Mumbai Indians 2/0 after 0.5 overs, high drama alert!",
+    "catchup": [
+      "Match just started, MI 2 runs without loss",
+      "De Kock 1 from 4 balls, Sharma 1 from 1 ball",
+      "Chahar bowled 0.5 overs, 2 runs, no wickets yet"
+    ],
+    "watchNext": "De Kock and Sharma at crease, Chahar continues bowling"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|146>181": {
+    "title": "CSK 70/2 need 80 off 64",
+    "body": "High drama! Raina lbw at 9.2, CSK 70/2 chasing 150",
+    "catchup": [
+      "Since 3.6: 37 runs, 1 wicket lost (Raina lbw)",
+      "3 fours and 1 six hit, Malinga's 6th over 15 runs",
+      "Win chance: CSK 70% now, was 70% before"
+    ],
+    "watchNext": "Watson on 33 off 29, Chahar bowling with 2.4 overs left"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|4>7": {
+    "title": "Mumbai Indians steady start at 4/0",
+    "body": "MI 4/0 after 1.2 overs, chasing Chennai Super Kings",
+    "catchup": [
+      "Since 0.5 overs, 2 runs added, no wickets lost",
+      "Sharma on 3 runs, de Kock on 1, no boundaries yet",
+      "Win chances: MI 42%, CSK 58%, slight shift since last check"
+    ],
+    "watchNext": "Sharma and de Kock at crease, Thakur bowling with 3.4 overs left"
+  },
+  "english|{\"direction\":\"any\",\"kind\":\"drama\",\"level\":\"high\",\"side\":null,\"urgency\":\"wake_up\"}|7>146": {
+    "title": "CSK 33/1 at 4 overs, big drama!",
+    "body": "CSK 33/1 need 117 off 96, du Plessis stumped now! Wake up!",
+    "catchup": [
+      "Since 1.2 innings, 178 runs and 9 wickets fell.",
+      "Big over: Chahar 20 runs at 3rd over innings 1.",
+      "Win chance shifted from 58% to 70% CSK now."
+    ],
+    "watchNext": "Watson on 7 off 11, Pandya bowling 2 overs left."
+  },
+  "hinglish|{\"conditions\":[{\"metric\":\"runs_needed\",\"op\":\"lte\",\"value\":20},{\"metric\":\"balls_left\",\"op\":\"lte\",\"value\":12}],\"kind\":\"match_state\",\"team\":\"Chennai Super Kings\",\"urgency\":\"come_now\"}|-1>234": {
+    "title": "CSK needs 18 off 12 balls!",
+    "body": "CSK 132/4 at 18.0 overs, 18 runs needed from 12 balls - abhi dekhna zaroori hai!",
+    "catchup": [
+      "Match shuru se 281 runs aur 12 wickets gir chuke hain.",
+      "MI ke 6 wickets gir chuke, CSK ke 4 wickets gir chuke hain.",
+      "Win chance CSK ka 86%, MI ka 14% abhi ke liye."
+    ],
+    "watchNext": "Watson aur Bravo crease pe, Pandya bowling kar raha hai."
+  },
+  "hinglish|{\"event\":\"starts_bowling\",\"kind\":\"player\",\"player\":\"JJ Bumrah\",\"runs\":null,\"urgency\":\"come_now\"}|-1>147": {
+    "title": "Bumrah aa gaye bowling ke liye!",
+    "body": "CSK 34/1 (4.1), 116 runs chahiye 95 balls mein",
+    "catchup": [
+      "Match shuru se 183 runs aur 9 wickets gaye",
+      "MI ne pehle innings mein 13 chaar aur 10 chhakke mare",
+      "CSK ka win chance 50% se 70% ho gaya abhi tak"
+    ],
+    "watchNext": "Watson aur Raina crease pe, Bumrah bowling start kar rahe hain"
+  },
+  "hinglish|{\"event\":\"walks_in\",\"kind\":\"player\",\"player\":\"MS Dhoni\",\"runs\":null,\"urgency\":\"come_now\"}|-1>189": {
+    "title": "Dhoni aa gaye crease pe!",
+    "body": "CSK 73/3 (10.4), 77 runs chahiye 56 balls mein ab",
+    "catchup": [
+      "Match start se 222 runs aur 11 wickets gir chuke",
+      "CSK ne 3 wicket lose kiye, last AT Rayudu out hua",
+      "Win chance CSK ka 54%, MI ka 46% abhi"
+    ],
+    "watchNext": "Dhoni aur Watson crease pe, Bumrah bowling kar raha"
+  }
+}

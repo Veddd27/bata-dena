@@ -7,6 +7,7 @@ import RequestPanel from "./components/RequestPanel.jsx";
 import Scoreboard from "./components/Scoreboard.jsx";
 import WinBar from "./components/WinBar.jsx";
 import { baselinePings } from "./engine/baseline.js";
+import { toneFor, withContext } from "./engine/facts.js";
 import { DEFAULT_RULES, replayPings } from "./engine/policy.js";
 import { createReplay } from "./engine/replay.js";
 
@@ -26,6 +27,7 @@ export default function App() {
   const [presets, setPresets] = useState({});
   const [thresholds, setThresholds] = useState(null);
   const [saved, setSaved] = useState(null);
+  const [cache, setCache] = useState({});
   const [error, setError] = useState(null);
 
   useEffect(() => {
@@ -55,6 +57,11 @@ export default function App() {
         setReplay(controller);
       })
       .catch((err) => setError(err.message));
+    // Precached narrations for the presets. Missing is fine: custom requests use the API anyway.
+    setCache({});
+    fetchJson(`/data/cache/${selectedId}.json`)
+      .then((entries) => !cancelled && setCache(entries))
+      .catch(() => {});
     return () => {
       cancelled = true;
       controller?.destroy();
@@ -73,9 +80,11 @@ export default function App() {
     const rules = usingDefault ? DEFAULT_RULES : saved.rules;
     return {
       baseline: baselinePings(match),
-      bataDena: replayPings(match, rules, { quiet: saved?.quiet, thresholds }).delivered,
+      bataDena: withContext(replayPings(match, rules, { quiet: saved?.quiet, thresholds }).delivered, rules),
     };
   }, [match, thresholds, saved, usingDefault]);
+  // Hinglish in, Hinglish out: the echo is written in the fan's own style.
+  const tone = toneFor(saved?.echo);
 
   return (
     <main className="mx-auto flex min-h-screen max-w-3xl flex-col gap-4 bg-slate-950 p-4 text-slate-100">
@@ -88,7 +97,7 @@ export default function App() {
           <Scoreboard match={replay.match} ball={state.ball} />
           <WinBar match={replay.match} ball={state.ball} />
           <Controls replay={replay} state={state} />
-          {pings && <PingLists match={replay.match} index={state.index} {...pings} usingDefault={usingDefault} />}
+          {pings && <PingLists match={replay.match} index={state.index} {...pings} usingDefault={usingDefault} tone={tone} cache={cache} />}
           <DramaCurve match={replay.match} index={state.index} />
         </>
       )}

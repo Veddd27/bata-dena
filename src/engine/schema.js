@@ -96,7 +96,23 @@ const buildParseSchema = ({ players, teams }) => {
   };
 };
 
+/**
+ * The narrator's answer. Lengths (40 / 110 / 100) and "exactly 3 catch-up lines" are checked in
+ * validate.js, which also feeds them back to the model on a retry.
+ */
+const NARRATION_SCHEMA = {
+  name: "bata_dena_narration",
+  strict: true,
+  schema: object({
+    title: { type: "string" },
+    body: { type: "string" },
+    catchup: { type: "array", items: { type: "string" } },
+    watchNext: { type: "string" },
+  }),
+};
+
 export {
+  NARRATION_SCHEMA,
   URGENCIES,
   PLAYER_EVENTS,
   METRICS,

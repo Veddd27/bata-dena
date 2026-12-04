@@ -9,10 +9,7 @@
 
 import { buildParseSchema } from "../src/engine/schema.js";
 import { MAX_TEXT, validateParseRequest, validateParseResult } from "../src/engine/validate.js";
-
-const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
-const TIMEOUT_MS = 6000;
-const MAX_OUTPUT_TOKENS = 400;
+import { callModel, readBody } from "./_lib/openai.js";
 
 // Squad name -> what fans call them. Split per match below, because the model was unreliable at
 // cross-checking a fixed nickname list against the squads by itself (it treated "Thala" as a
@@ -85,34 +82,6 @@ EXAMPLES (from other matches)
 "Babar ka fifty" when Babar Azam isn't in the squads -> rules [], clarification: "Babar is not playing in this match. Kisko follow karna hai?"
 "tell me when their best bowler comes on" -> rules [], clarification: "Which bowler do you mean?"`;
 
-/** One Chat Completions call with a hard timeout. Returns the JSON text, or throws. */
-const callModel = async (messages, { apiKey, model, schema, fetchImpl }) => {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
-  try {
-    const response = await fetchImpl(OPENAI_URL, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model,
-        temperature: 0,
-        max_completion_tokens: MAX_OUTPUT_TOKENS,
-        response_format: { type: "json_schema", json_schema: schema },
-        messages,
-      }),
-      signal: controller.signal,
-    });
-    if (!response.ok) throw new Error(`OpenAI HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
-    const choice = (await response.json()).choices?.[0];
-    // A refusal is a valid answer in Structured Outputs, but it carries no rules.
-    if (choice?.message?.refusal) throw new Error(`model refused: ${choice.message.refusal}`);
-    if (choice?.finish_reason === "length") throw new Error("model hit the output token limit");
-    return choice?.message?.content ?? "";
-  } finally {
-    clearTimeout(timer);
-  }
-};
-
 /**
  * The whole parse, without HTTP: easy to call from the fixture script and from tests.
  * @param {{ text: string, squads: Record<string, string[]>, teams: string[] }} input
@@ -168,15 +137,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Use POST" });
   }
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try {
-      body = JSON.parse(body);
-    } catch {
-      body = null;
-    }
-  }
-  const request = validateParseRequest(body);
+  const request = validateParseRequest(readBody(req));
   if (!request.ok) return res.status(400).json({ error: request.errors.join("; "), maxLength: MAX_TEXT });
 
   const { result, source, attempts, errors } = await runParse(request.value);
