@@ -32,6 +32,25 @@ describe("runParse", () => {
     expect(body.response_format.json_schema.strict).toBe(true);
   });
 
+  it("treats a clarification that just confirms one squad player as a failure and retries", async () => {
+    const confirming = { rules: [], quiet: good.quiet, echo: "", clarification: "V Kohli is in the match. Want an alert when V Kohli bats?" };
+    const fetchImpl = vi.fn().mockResolvedValueOnce(reply(confirming)).mockResolvedValueOnce(reply(good));
+    const outcome = await runParse(input, { ...options, fetchImpl });
+    expect(outcome).toMatchObject({ result: good, source: "retry", attempts: 2 });
+    expect(JSON.parse(fetchImpl.mock.calls[1][1].body).messages.at(-1).content).toContain("you already identified V Kohli");
+  });
+
+  it("leaves real clarifications alone: not playing, or two squad players named", async () => {
+    for (const clarification of [
+      "Bumrah is not playing in this match. Want V Kohli instead?",
+      "Do you mean V Kohli or HH Pandya?",
+      "Which player do you mean?",
+    ]) {
+      const fetchImpl = vi.fn().mockResolvedValueOnce(reply({ rules: [], quiet: good.quiet, echo: "", clarification }));
+      expect((await runParse(input, { ...options, fetchImpl })).source).toBe("model");
+    }
+  });
+
   it("retries once with the validation errors, then succeeds", async () => {
     const fetchImpl = vi.fn().mockResolvedValueOnce(reply(bad)).mockResolvedValueOnce(reply(good));
     const outcome = await runParse(input, { ...options, fetchImpl });

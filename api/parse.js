@@ -83,6 +83,21 @@ EXAMPLES (from other matches)
 "tell me when their best bowler comes on" -> rules [], clarification: "Which bowler do you mean?"`;
 
 /**
+ * The model sometimes works out who the fan means and then asks to confirm instead of acting:
+ * "MS Dhoni is in the match. Do you want an alert when MS Dhoni comes out to bat?" (for
+ * "Thala"). The prompt forbids it, but prompts aren't guarantees, so code checks: a clarification
+ * with no rules that names exactly ONE squad player has nothing left to clarify. Naming two
+ * ("Rohit or Sharma?") is a real question and passes. Returns that player's name, or null.
+ */
+const confirmsSquadPlayer = (result, players) => {
+  if (!result.clarification || result.rules.length) return null;
+  // "X is not playing, want RG Sharma instead?" names one squad player on purpose: leave it.
+  if (/not playing|nahi khel/i.test(result.clarification)) return null;
+  const named = players.filter((name) => result.clarification.includes(name));
+  return named.length === 1 ? named[0] : null;
+};
+
+/**
  * The whole parse, without HTTP: easy to call from the fixture script and from tests.
  * @param {{ text: string, squads: Record<string, string[]>, teams: string[] }} input
  * @param {{ apiKey?: string, model?: string, fetchImpl?: typeof fetch }} [options]
@@ -119,7 +134,9 @@ const runParse = async (input, options = {}) => {
       parsed = null;
     }
     const check = parsed ? validateParseResult(parsed, match) : { ok: false, errors: ["output was not valid JSON"] };
-    if (check.ok) return { result: parsed, source: attempt === 1 ? "model" : "retry", attempts: attempt, errors };
+    const asked = check.ok ? confirmsSquadPlayer(parsed, match.players) : null;
+    if (asked) check.errors = [`clarification: you already identified ${asked}, who is in the squads. Create the rule for ${asked} instead of asking.`];
+    if (check.ok && !asked) return { result: parsed, source: attempt === 1 ? "model" : "retry", attempts: attempt, errors };
 
     errors = check.errors;
     // The retry: show the model its own answer and exactly what was wrong with it.
@@ -149,4 +166,4 @@ export default async function handler(req, res) {
   return res.status(200).json(result);
 }
 
-export { runParse, systemPrompt };
+export { confirmsSquadPlayer, runParse, systemPrompt };
